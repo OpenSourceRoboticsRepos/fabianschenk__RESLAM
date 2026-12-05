@@ -1,0 +1,45 @@
+diff -ru a/Relocaliser/LoopCloser.cpp b/Relocaliser/LoopCloser.cpp
+--- a/Relocaliser/LoopCloser.cpp	2026-12-05 20:38:20.068463171 +0100
++++ b/Relocaliser/LoopCloser.cpp	2026-12-05 20:38:20.070463191 +0100
+@@ -330,7 +330,7 @@
+                     addFrameConstraintToGraph(newestEdgeConnection);
+                     for(auto* ow : mOutputWrapper)
+                         ow->publishEdgeGraph(mEdgeConnectivityGraph);
+-                    cv::destroyAllWindows();
++                    if (mSystemSettings.LoopClosureDebugShowTransformationImages) cv::destroyAllWindows(); // headless: OpenCV without GUI backend throws
+                     return true;
+                 }
+             }
+@@ -347,7 +347,7 @@
+ 
+     //If we get here, loop is not valid
+     //Thus, we try to add it to the db
+-    cv::destroyAllWindows();
++    if (mSystemSettings.LoopClosureDebugShowTransformationImages) cv::destroyAllWindows(); // headless: OpenCV without GUI backend throws
+     return false;
+ }
+ 
+diff -ru a/System/Mapper.cpp b/System/Mapper.cpp
+--- a/System/Mapper.cpp	2026-12-05 20:24:52.514439016 +0100
++++ b/System/Mapper.cpp	2026-12-05 20:24:52.517439038 +0100
+@@ -491,7 +491,7 @@
+ 
+         {
+             std::lock_guard<std::mutex> l(mAllFrameHeadersMutex);
+-            mOutputWrapper[0]->publishCompleteTrajectory(mAllFrameHeaders);
++            if (!mOutputWrapper.empty()) mOutputWrapper[0]->publishCompleteTrajectory(mAllFrameHeaders); // headless: no viewer
+         }
+         I3D_LOG(i3d::info) << "STATUS: frames: " << mAllFrameHeaders.size() << " keyframes " << mAllKeyFrameHeaders.size();
+     }
+diff -ru a/System/System.cpp b/System/System.cpp
+--- a/System/System.cpp	2026-12-05 20:24:52.514439016 +0100
++++ b/System/System.cpp	2026-12-05 20:24:52.516439031 +0100
+@@ -221,7 +221,7 @@
+     //We have to process a linear and a mult-thread pipeline
+     //For now, we assume that at least the sensor and the ui work in a thread
+     mInputWrapper.startInput();
+-    if (mSystemSettings.InputReadGT)
++    if (mSystemSettings.InputReadGT && !mOutputWrapper.empty()) // headless: no viewer
+         mOutputWrapper[0]->addGtTrajectory(mGtPoses);
+     //TODO: Replace by a condition
+     while (mInputWrapper.inputIsActive()) 
