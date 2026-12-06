@@ -123,7 +123,8 @@ Runtime ~26-33 frames/s on this CPU, consistent with the paper's "real-time at 3
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2019/repos/fabianschenk__RESLAM
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/fabianschenk__RESLAM.git
+cd fabianschenk__RESLAM
 docker build --progress=plain -t osrr/fabianschenk__reslam:demo .
 mkdir -p /path/to/tum
 # sequences are downloaded into /data if missing (cvg.cit.tum.de)
