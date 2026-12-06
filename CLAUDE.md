@@ -53,3 +53,10 @@ docker build --progress=plain -t osrr/fabianschenk__reslam:demo .
 docker run --rm --name osrr_reslam -v /path/to/tum:/data osrr/fabianschenk__reslam:demo \
     rgbd_dataset_freiburg1_xyz rgbd_dataset_freiburg1_desk2
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/fabianschenk__reslam:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/fabianschenk__reslam:demo osrr/fabianschenk__reslam:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
