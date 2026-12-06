@@ -4,13 +4,13 @@ year: 2019
 repo: fabianschenk__RESLAM
 url: https://github.com/fabianschenk/RESLAM
 commit: 2e71a57
-paper: RESLAM: A real-time robust edge-based SLAM system
+paper: "RESLAM: A real-time robust edge-based SLAM system"
 languages: C++
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/tum_tools.py, docker/headless.patch
 base_image: ubuntu:18.04
-gpu_required: no
+gpu_required: "no"
 data: downloaded TUM RGB-D fr1/xyz (0.45 GB), fr1/desk2 (0.36 GB), fr1/desk (0.34 GB), fr3/long_office_household (1.5 GB, reused local copy)
 demo: headless RESLAM (VO+LM+LC, upstream settings, single-threaded) on TUM RGB-D sequences, ATE RMSE vs groundtruth with a Python 3 port of TUM evaluate_ate, PASS if ATE < 10 cm
 run_command: docker build --progress=plain -t osrr/fabianschenk__reslam:demo . && docker run --rm --name osrr_reslam -v /path/to/tum:/data osrr/fabianschenk__reslam:demo rgbd_dataset_freiburg1_xyz rgbd_dataset_freiburg1_desk2 rgbd_dataset_freiburg3_long_office_household
@@ -20,7 +20,7 @@ fixes: OpenCV 3.4.16 from source (apt 3.2 lacks cv::read(FileNode,std::string&,.
 image_size: 0.91 GB
 build_minutes: 15
 work_minutes: 110
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
